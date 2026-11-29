@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测一测｜你在仙侠世界是什么身份</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+:root{
+  --paper:#F7F5EF; --paper2:#EEE9DE; --ink:#2F3B38; --ink2:#5B6864; --ink3:#8B948F;
+  --line:#E6E0D2; --card:#FFFDF8; --jade:#6F8F86; --gold:#B9945C;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;line-height:1.7;
+  background-image:
+    radial-gradient(58vmax 48vmax at 84% -10%,#EAF0EC 0%,#EAF0EC00 62%),
+    radial-gradient(48vmax 40vmax at 6% 108%,#EFE8DA 0%,#EFE8DA00 60%);
+  background-attachment:fixed;
+}
+.wrap{width:min(720px,100%);margin:0 auto;padding:clamp(18px,4vw,34px) clamp(16px,4vw,24px) 60px}
+.serif{font-family:var(--serif)}
+.ghost{font-size:12px;letter-spacing:.18em;color:var(--ink3);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--sans);font-size:15px;padding:13px 26px;border-radius:999px;cursor:pointer;transition:.25s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -18px rgba(47,59,56,.5)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.main{background:var(--ink);color:#FBF7EF;border-color:var(--ink)}
+.btn.ghostbtn{background:transparent;color:var(--ink2);font-size:13.5px;padding:11px 18px}
+
+/* ===== 首页 ===== */
+#home{display:flex;flex-direction:column;min-height:calc(100vh - 120px);justify-content:center}
+.cover{position:relative;text-align:center;padding:clamp(30px,7vw,52px) clamp(18px,5vw,40px);border-radius:26px;background:linear-gradient(168deg,#FFFEFA 0%,#F4EFE3 100%);border:1px solid #EDE5D6;overflow:hidden;box-shadow:0 30px 60px -52px rgba(50,45,35,.8)}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;border:1px solid #E5DCCB;pointer-events:none}
+.cover:before{width:290px;height:290px;left:-130px;top:-140px}
+.cover:after{width:230px;height:230px;right:-110px;bottom:-120px}
+.cloud{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.cloud span{position:absolute;width:5px;height:5px;border-radius:50%;background:#C9C1AE}
+.cover .tag{position:relative;z-index:1;display:inline-block;font-size:11.5px;letter-spacing:.3em;color:#8C8172;border-bottom:1px solid #DBD0BD;padding-bottom:6px}
+.cover h1{position:relative;z-index:1;font-family:var(--serif);font-weight:600;font-size:clamp(21px,6.2vw,42px);line-height:1.35;margin:clamp(16px,4vw,26px) 0 0;letter-spacing:.02em;white-space:nowrap}
+.cover h1 em{font-style:normal;color:#5F7F77}
+.lede{position:relative;z-index:1;margin:clamp(14px,3.6vw,20px) auto 0;max-width:30em;font-size:clamp(13.5px,3.6vw,15px);line-height:1.95;color:var(--ink2);font-weight:300}
+.hint{position:relative;z-index:1;margin-top:10px;font-size:12.5px;color:var(--ink3);letter-spacing:.04em}
+.startrow{position:relative;z-index:1;margin-top:clamp(26px,6vw,38px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.note{font-size:12px;color:var(--ink3)}
+
+/* ===== 答题 ===== */
+#quiz{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q-count{font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.q-count b{color:var(--ink);font-weight:500;font-size:15px}
+.bar{height:4px;border-radius:3px;background:#E7E1D3;margin-top:12px;overflow:hidden}
+.bar-fill{height:100%;width:4%;border-radius:3px;background:linear-gradient(90deg,#AEC4BB,#6F8F86);transition:width .35s ease}
+.qcard{margin-top:clamp(20px,4.5vw,30px);background:var(--card);border:1px solid #EDE6D8;border-radius:22px;padding:clamp(22px,5.4vw,34px) clamp(18px,4.6vw,30px);box-shadow:0 26px 50px -44px rgba(50,45,35,.9)}
+.q-no{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#A79C8C}
+.q-text{font-family:var(--serif);font-size:clamp(18px,4.6vw,24px);line-height:1.6;margin:12px 0 0;font-weight:600;text-wrap:balance}
+.opts{margin-top:clamp(16px,4vw,24px);display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;border:1px solid #ECE5D6;background:#FCFAF4;border-radius:14px;
+  padding:14px 16px;cursor:pointer;transition:.2s ease;font-size:clamp(14px,3.9vw,15.5px);line-height:1.6;color:var(--ink2);
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;min-height:48px;
+}
+@media (hover:hover) and (pointer:fine){
+  .opt:hover{border-color:#CFC3AF;background:#FFFDF8}
+}
+.opt .key{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid #D8CCB8;font-size:11px;color:#9C9080;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.done{border-color:#8AA79E;background:#F1F6F3;color:var(--ink)}
+.opt.done .key{background:#6F8F86;border-color:#6F8F86;color:#fff}
+.qfoot{margin-top:clamp(16px,4vw,22px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tap-note{font-size:12px;color:var(--ink3)}
+
+/* ===== 计算中 ===== */
+#computing{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(247,245,239,.85);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.3s;z-index:20}
+#computing.show{opacity:1;pointer-events:auto}
+.compbox{text-align:center}
+.spin{width:40px;height:40px;margin:0 auto 16px;border-radius:50%;border:2px solid #E4DACB;border-top-color:#6F8F86;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.compbox p{margin:0;font-size:13.5px;color:var(--ink2);letter-spacing:.04em}
+
+/* ===== 结果 ===== */
+#result{display:none}
+.passport{position:relative;border-radius:26px;padding:clamp(26px,6vw,40px) clamp(20px,5vw,34px);color:#FFFDF8;overflow:hidden;border:1px solid rgba(255,255,255,.5);box-shadow:0 34px 66px -50px rgba(40,50,45,.9)}
+.passport .p-en{font-size:11px;letter-spacing:.34em;opacity:.84}
+.passport .p-city{font-family:var(--serif);font-weight:700;font-size:clamp(34px,9vw,54px);line-height:1.2;margin:10px 0 0;letter-spacing:.04em;text-shadow:0 6px 24px rgba(0,0,0,.16)}
+.passport .p-region{margin-top:8px;font-size:12.5px;letter-spacing:.1em;opacity:.88}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.kw span{font-size:11.5px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.42);letter-spacing:.06em}
+.p-slogan{margin-top:20px;font-family:var(--serif);font-size:clamp(16px,4.2vw,19px);line-height:1.7;padding-left:12px;border-left:2px solid rgba(255,255,255,.65)}
+.res-block{background:var(--card);border:1px solid #EDE6D8;border-radius:18px;padding:clamp(18px,4.4vw,26px);margin-top:14px}
+.res-block h3{margin:0 0 10px;font-family:var(--serif);font-size:clamp(16px,4.2vw,18px);font-weight:600;letter-spacing:.02em}
+.res-block h3 i{font-style:normal;font-size:11px;letter-spacing:.2em;color:#A79C8C;margin-left:8px}
+.res-block p{margin:0;font-size:clamp(13.5px,3.8vw,15px);line-height:1.95;color:var(--ink2);font-weight:300}
+.easter{margin-top:12px;background:#F6F1E6;border:1px dashed #DED1BB;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.8;color:#6B6355}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions .btn{flex:1 1 150px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:rgba(47,59,56,.94);color:#FBF7EF;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;z-index:30}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){
+  .wrap{padding-bottom:44px}
+  .opt{padding:13px 14px;gap:10px}
+  .actions .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <div class="cover">
+      <div class="cloud" id="clouddots"></div>
+      <span class="tag">XIANXIA SOUL TEST</span>
+      <h1>测一测<br>你在仙侠世界的<em>身份</em></h1>
+      <p class="lede">不必看过原著，也不用背门派。<br>三十道日常小题，看看你这个人，最像哪一种修士。</p>
+      <p class="hint">没有标准答案 · 凭第一反应 · 13 种身份等你归位</p>
+      <div class="startrow">
+        <button class="btn main" id="startBtn" type="button">开始测试</button>
+        <p class="note">30 题约 3 分钟 · 结果可截图</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="topbar">
+      <span class="ghost">XIANXIA SOUL TEST</span>
+      <div class="q-count"><b id="qNow">01</b><span> / 30</span></div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="qcard">
+      <div class="q-no" id="qNo">Q 01</div>
+      <p class="q-text" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="qfoot">
+        <button class="btn ghostbtn" id="backBtn" type="button">← 上一题</button>
+        <span class="tap-note">选一个最像你的</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="result">
+    <div id="passport" class="passport">
+      <div class="p-en" id="pEn"></div>
+      <h2 class="p-city" id="pCity"></h2>
+      <div class="p-region" id="pRegion"></div>
+      <div class="kw" id="pKw"></div>
+      <div class="p-slogan" id="pSlogan"></div>
+    </div>
+
+    <div class="res-block">
+      <h3>为什么是你<i>WHY</i></h3>
+      <p id="pWhy"></p>
+    </div>
+
+    <div class="res-block">
+      <h3>你的隐藏特质<i>HIDDEN</i></h3>
+      <p id="pHidden"></p>
+      <div class="easter" id="pEgg"></div>
+    </div>
+
+    <div class="res-block">
+      <h3>你的三种气质<i>TRAITS</i></h3>
+      <p id="pTraits"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn main" id="saveBtn" type="button">保存结果卡片</button>
+      <button class="btn" id="shareBtn" type="button">复制分享文案</button>
+      <button class="btn" id="retryBtn" type="button">再测一次</button>
+    </div>
+  </section>
+</div>
+
+<div id="computing"><div class="compbox"><div class="spin"></div><p>正在翻仙门的身份名册…</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DIM_NAMES = {"O":"秩序感","S":"效率感","W":"人情味","Q":"清修心","F":"自由心","T":"扛事力","C":"好奇心","E":"审美力","L":"松弛感","N":"锋锐气"};
+const ROLES = [{"n":"剑修","en":"SWORD CULTIVATOR","r":"一剑破万法","kw":["利落","锋芒","护短"],"sl":"话不多，剑很快","w":"你是那种不擅长解释、但一动手就让人闭嘴的人。别人还在权衡，你已经出剑——不是莽，是心里早有判断。","h":"嘴上说“随便”，其实胜负心很重。","e":"你的剑穗比衣服还讲究。","p":"N","s":"F","t":"S"},{"n":"丹修","en":"ALCHEMIST","r":"炉火不熄","kw":["治愈","细致","耐性"],"sl":"别人冲锋，我兜底","w":"你习惯照顾人，也擅长把一团乱收拾成秩序。别人崩了的时候，你是那个还在添柴的人。","h":"温柔是职业素养，脾气另算。","e":"你的袖子里永远有一颗糖。","p":"W","s":"E","t":"T"},{"n":"阵师","en":"FORMATION MASTER","r":"一子定全局","kw":["布局","推演","控场"],"sl":"我看的不是这一步","w":"你脑子转得快，喜欢先看全局再落子。别人觉得你想太多，其实你只是提前走了三步。","h":"看着淡定，心里已经推演了八个坏结局。","e":"你连吃饭都讲究先后顺序。","p":"O","s":"C","t":"S"},{"n":"符修","en":"TALISMAN CULTIVATOR","r":"规矩之内，效率至上","kw":["规矩","利落","执行"],"sl":"符画对了，事就成了","w":"你对流程有天然的敏感，喜欢把复杂事变简单。别人靠灵感，你靠方法——稳定，是你最硬的底牌。","h":"表面守规矩，改规则时最积极。","e":"你的符纸按颜色分好了类。","p":"S","s":"O","t":"T"},{"n":"铸器师","en":"ARTIFICER","r":"千锤百炼","kw":["匠心","打磨","慢工"],"sl":"好东西，急不来","w":"你对“做得怎么样”特别在意，愿意为一处细节反复打磨。别人追快，你追对。","h":"佛系是假，完美主义是真。","e":"你的剑鞘比剑还贵。","p":"E","s":"T","t":"Q"},{"n":"琴修","en":"ZITHER CULTIVATOR","r":"一弦一心","kw":["审美","共情","清冷"],"sl":"不必说，听就是了","w":"你对情绪和气氛极敏感，能听出别人没说出口的那句。不吵不闹，但你的温柔有回声。","h":"安静是选择，不是没脾气。","e":"你的琴弦断过三次，都记得是哪天。","p":"Q","s":"E","t":"L"},{"n":"游侠","en":"WANDERING HERO","r":"天地为家","kw":["自由","好奇","说走就走"],"sl":"路在脚下，不在图上","w":"你不喜欢被安排，也很难长期待在一个地方。对新鲜事有天然的兴奋——你的人生是靠走出来的。","h":"看着飘，其实很能扛。","e":"你的行囊永远半开着。","p":"F","s":"N","t":"C"},{"n":"掌门","en":"SECT LEADER","r":"一宗之主","kw":["担当","掌局","护人"],"sl":"有事，我来扛","w":"你不太爱表现，但关键时刻总站在最前面。别人可以退，你不能——责任感是你身上最重的东西。","h":"嘴上说“随便你们”，其实早想好了。","e":"你连吵架都在替对方考虑后果。","p":"T","s":"O","t":"W"},{"n":"藏书阁主","en":"LIBRARY KEEPER","r":"万卷在心","kw":["安静","博闻","慢热"],"sl":"书里有答案，也有退路","w":"你喜欢先弄明白再开口，习惯在角落里积累。别人热闹的时候，你在翻页——你的底气来自知道得多。","h":"话少，但一开口就让人愣住。","e":"你能背出别人没听过的典故。","p":"Q","s":"C","t":"O"},{"n":"灵兽使","en":"BEAST WHISPERER","r":"万物有灵","kw":["亲和","耐心","陪伴"],"sl":"它不说话，但懂我","w":"你对情绪有天然的敏感，身边人愿意把心事交给你。你不追问，只是陪着——这比什么都管用。","h":"对人有距离，对动物没有。","e":"你的灵兽比你还挑食。","p":"W","s":"L","t":"Q"},{"n":"万宝阁主","en":"TREASURE LORD","r":"算盘在心","kw":["精明","人情","资源"],"sl":"人情也是本钱","w":"你懂人，也懂交换。做事有来有往，不算计人，但从不吃亏——你的分寸感是天生的。","h":"嘴上说亏了，账本上从没输过。","e":"你的储物戒里什么都有，就是没有现钱。","p":"S","s":"W","t":"C"},{"n":"天机阁卜者","en":"DIVINER","r":"旁观者清","kw":["洞察","抽离","好奇"],"sl":"我看得见，但我不说","w":"你习惯站在稍远一点的位置看人和事，看得清，也不急着下场。别人问你怎么知道——你只是看得多。","h":"算得准别人，算不准自己。","e":"你的卦签经常用来垫桌脚。","p":"C","s":"Q","t":"O"},{"n":"破局者","en":"RULE BREAKER","r":"不按套路","kw":["锋锐","不羁","敢破"],"sl":"规矩是给守规矩的人定的","w":"你受不了一眼望到头的路，遇到不合理的先撞一下再说。别人怕出错，你怕白活。","h":"看着叛逆，其实很讲道理。","e":"你的剑从来不按剑谱练。","p":"N","s":"T","t":"F"}];
+const QUESTIONS = [{"q":"早上闹钟响了第三遍，你——","o":[{"t":"先瞄一眼时间，算算还能赖多久","p":"L","s":"O"},{"t":"一骨碌坐起来，先把要紧的做完","p":"T","s":"S"},{"t":"先摸手机，看看有没有人找你","p":"W","s":"C"},{"t":"关掉，跟自己说“再五分钟，真的”","p":"L","s":"F"}]},{"q":"有人给你发了一条 60 秒的语音——","o":[{"t":"挑着听，拖到重点那句","p":"F","s":"S"},{"t":"从头听到尾，怕漏了什么","p":"T","s":"O"},{"t":"先想：什么事能绕满一分钟","p":"N","s":"C"},{"t":"先留意语气，判断对方今天心情","p":"E","s":"W"}]},{"q":"朋友跟你倒一大段苦水——","o":[{"t":"不急着出主意，先陪他把话说完","p":"L","s":"W"},{"t":"直接问：你是想解决，还是想骂两句","p":"N","s":"S"},{"t":"帮他把事捋一捋，谁先惹的谁","p":"O","s":"C"},{"t":"三句话总结，替他抓住重点","p":"S","s":"N"}]},{"q":"逛超市，手里没清单——","o":[{"t":"先估摸一趟能不能拎回去，别买多","p":"T","s":"O"},{"t":"只买缺的，别的看一眼就过","p":"Q","s":"S"},{"t":"逛到哪算哪，看见新鲜的就放车里","p":"F","s":"C"},{"t":"心里有数，超了预算就放回去","p":"Q","s":"T"}]},{"q":"订一趟出门的行程——","o":[{"t":"专挑冷门的地方，越少人提越想去","p":"C","s":"F"},{"t":"先看住得舒不舒服、光线好不好","p":"E","s":"L"},{"t":"只订第一晚，剩下的到了再说","p":"L","s":"F"},{"t":"先翻翻别人踩过的坑，心里有底","p":"N","s":"O"}]},{"q":"群里聊着聊着突然安静了——","o":[{"t":"翻一眼记录，看话题断在哪","p":"C","s":"O"},{"t":"直接抛下一个话题，把场子接住","p":"S","s":"W"},{"t":"私聊问一句：还好吗","p":"W","s":"T"},{"t":"安静看着，等它自己热起来","p":"Q","s":"L"}]},{"q":"出发前十分钟，发现手机只剩 8% 电——","o":[{"t":"先关掉所有后台，省着用","p":"O","s":"S"},{"t":"充上电，顺手把要办的事提前做完","p":"S","s":"T"},{"t":"先给可能找你的人发一句“我快没电了”","p":"W","s":"C"},{"t":"无所谓，反正也用不了几分钟","p":"L","s":"F"}]},{"q":"一整天没有任何安排——","o":[{"t":"先把家里该收的收了","p":"O","s":"T"},{"t":"列个小清单，今天至少干成一件事","p":"S","s":"N"},{"t":"约个人，随便去哪都行","p":"W","s":"F"},{"t":"出去走走，走到哪算哪","p":"F","s":"L"}]},{"q":"相册里存了几百张没整理的照片——","o":[{"t":"建个文件夹，按时间归好","p":"O","s":"S"},{"t":"挑几张能用的，剩下的删掉","p":"S","s":"T"},{"t":"一张张翻，翻着翻着就笑了","p":"E","s":"W"},{"t":"攒着，反正也不占多大地方","p":"L","s":"Q"}]},{"q":"临时被塞了一件不属于你的活——","o":[{"t":"先问清楚要求和时间","p":"O","s":"C"},{"t":"接了就干，边干边想办法","p":"S","s":"T"},{"t":"想一下：这事谁来接更合适","p":"N","s":"W"},{"t":"心里不痛快，但手上还是做了","p":"T","s":"Q"}]},{"q":"饭局上遇到一个特别会聊的人——","o":[{"t":"认真听，记下他说的有意思的点","p":"C","s":"O"},{"t":"把该敬的敬到，场面撑住","p":"T","s":"W"},{"t":"观察他怎么把话头递出去","p":"E","s":"C"},{"t":"心里默默打分：这人能不能处","p":"O","s":"N"}]},{"q":"走一条走过很多次的路——","o":[{"t":"还是走原来那条，稳","p":"O","s":"T"},{"t":"算好时间，挑最快的那条","p":"S","s":"O"},{"t":"偏不走大家都走的那条","p":"N","s":"C"},{"t":"边走边看，走错了也无所谓","p":"F","s":"L"}]},{"q":"半夜做梦，梦到一件很久以前的事，醒了——","o":[{"t":"想半天，把细节一点点拼回去","p":"C","s":"E"},{"t":"有点感慨，坐着缓一会儿","p":"E","s":"L"},{"t":"静一会儿，把这事在心里过透","p":"Q","s":"W"},{"t":"翻个身，接着睡","p":"L","s":"F"}]},{"q":"有人在公共场合吵起来了——","o":[{"t":"先判断这事到底谁的问题","p":"N","s":"O"},{"t":"看有没有人需要搭把手","p":"T","s":"W"},{"t":"站远一点，安静看着","p":"Q","s":"L"},{"t":"觉得这场景有点意思，多看两眼","p":"E","s":"C"}]},{"q":"一件穿了三年的外套——","o":[{"t":"该换了，旧的不太体面","p":"E","s":"S"},{"t":"还能穿，扔了可惜","p":"T","s":"Q"},{"t":"换个搭配，又能穿一季","p":"F","s":"E"},{"t":"早想换，但一直没顾上","p":"L","s":"S"}]},{"q":"要学一个完全不会的新东西——","o":[{"t":"先找最靠谱的一份教程，从头看","p":"Q","s":"O"},{"t":"直接上手，错了再说","p":"F","s":"S"},{"t":"把能找到的资料都翻一遍","p":"C","s":"E"},{"t":"找个懂的人带一下，快","p":"W","s":"T"}]},{"q":"被人当面夸了一句——","o":[{"t":"说声谢谢，心里过一下就完了","p":"Q","s":"L"},{"t":"把话接得漂亮，让对方也舒服","p":"E","s":"W"},{"t":"想想他为什么这么说","p":"N","s":"C"},{"t":"记下来，这话能让我高兴一天","p":"E","s":"Q"}]},{"q":"借出去的东西还回来时坏了——","o":[{"t":"先看还能不能修","p":"T","s":"O"},{"t":"直接说：下次别借了","p":"N","s":"S"},{"t":"算了，东西有价，情分也有价","p":"Q","s":"W"},{"t":"东西而已，不至于","p":"L","s":"F"}]},{"q":"定好的计划被人临时改了——","o":[{"t":"重新排一遍，把影响降到最小","p":"O","s":"T"},{"t":"改就改，跟着走","p":"F","s":"L"},{"t":"先问一句为什么改","p":"N","s":"C"},{"t":"有点烦，但不说，照做","p":"T","s":"S"}]},{"q":"在电梯里遇到不太熟的邻居——","o":[{"t":"点头示意，各站各的","p":"Q","s":"O"},{"t":"主动聊两句天气","p":"W","s":"S"},{"t":"观察他手里拎的东西","p":"C","s":"E"},{"t":"盯着楼层数字，等门开","p":"O","s":"Q"}]},{"q":"地铁坐过站了——","o":[{"t":"立刻查下一班怎么回去","p":"S","s":"O"},{"t":"干脆在这一站出去逛逛","p":"F","s":"C"},{"t":"自己想办法，能走就走","p":"T","s":"W"},{"t":"站着想了想，怎么会坐过","p":"C","s":"Q"}]},{"q":"收到一条不太好听的评价——","o":[{"t":"先想想有没有道理","p":"C","s":"O"},{"t":"不舒服，但该改的还是改","p":"T","s":"S"},{"t":"回一句，把话说明白","p":"W","s":"N"},{"t":"放下手机，去做点别的","p":"L","s":"Q"}]},{"q":"想换一个住了很久的房子——","o":[{"t":"先算清楚账，能不能承担","p":"O","s":"S"},{"t":"先去看看，感觉对了就搬","p":"F","s":"L"},{"t":"问问住过那片的熟人","p":"W","s":"E"},{"t":"不着急，等一个非搬不可的理由","p":"Q","s":"T"}]},{"q":"手边一堆东西找不到——","o":[{"t":"全部倒出来，重新归一遍","p":"O","s":"S"},{"t":"先找最急的那件，其它以后再说","p":"S","s":"T"},{"t":"一边找一边翻出好多旧东西","p":"C","s":"E"},{"t":"找不到就用别的代替","p":"F","s":"L"}]},{"q":"一天结束，躺在床上——","o":[{"t":"想想今天哪件事做得不好","p":"N","s":"T"},{"t":"想想明天最重要的一件事","p":"S","s":"O"},{"t":"想想今天谁让我心里暖了一下","p":"W","s":"E"},{"t":"什么都不想，睡","p":"L","s":"F"}]},{"q":"朋友做了个决定，你觉得不太妥——","o":[{"t":"直接说，我的看法是这样","p":"N","s":"O"},{"t":"先问他怎么想的","p":"C","s":"W"},{"t":"提一句，点到为止，剩下的他自己定","p":"Q","s":"E"},{"t":"不说，各人有各人的路","p":"F","s":"N"}]},{"q":"一个人待在一个陌生的地方——","o":[{"t":"先把周围转一圈，摸清路","p":"O","s":"T"},{"t":"找家店坐下，看看人来人往","p":"E","s":"C"},{"t":"有点不自在，想找个人说话","p":"W","s":"T"},{"t":"挺好，谁也不认识我","p":"Q","s":"L"}]},{"q":"手上有一件拖了很久的事——","o":[{"t":"定个时间，今天必须收尾","p":"S","s":"T"},{"t":"想想它为什么一直拖","p":"C","s":"N"},{"t":"硬着头皮做完，做完再说","p":"T","s":"W"},{"t":"再做一会儿，剩下的明天","p":"L","s":"Q"}]},{"q":"有人问你“最近怎么样”——","o":[{"t":"说具体的：做了什么、到哪一步","p":"S","s":"O"},{"t":"说感受：累，但也还行","p":"E","s":"W"},{"t":"反问一句：你呢","p":"W","s":"C"},{"t":"说“就那样”，然后换个话题","p":"Q","s":"L"}]},{"q":"如果只能带一样东西去很远的地方——","o":[{"t":"带够用的钱和证件","p":"O","s":"T"},{"t":"带一本一直在看的书","p":"Q","s":"L"},{"t":"带一件没什么用但很喜欢的东西","p":"E","s":"F"},{"t":"只带最要紧的，其它都是累赘","p":"N","s":"F"}]}];
+const PALETTE = ["#6F8F86","#8FA3B8","#B79B7A","#9D93B6","#A9857F","#7E9A93"];
+const KEYS = ['O','S','W','Q','F','T','C','E','L','N'];
+
+const state = { idx:0, answers:new Array(QUESTIONS.length).fill(null), locked:false };
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+(function dots(){
+  const box = $('#clouddots');
+  for(let i=0;i<26;i++){
+    const s = document.createElement('span');
+    s.style.left = (Math.random()*96+2) + '%';
+    s.style.top = (Math.random()*92+4) + '%';
+    box.appendChild(s);
+  }
+})();
+
+function show(view){
+  ['home','quiz','result'].forEach(v => $('#'+v).style.display = v===view ? 'block' : 'none');
+}
+
+// ===== 计分 =====
+function compute(){
+  const score = {}, avail = {};
+  KEYS.forEach(k => { score[k]=0; avail[k]=0; });
+  QUESTIONS.forEach((q,qi)=>{
+    const sel = state.answers[qi];
+    q.o.forEach((o,oi)=>{
+      const hit = oi===sel ? 1 : 0;
+      score[o.p] += 3*hit; avail[o.p] += 3;
+      if(o.s){ score[o.s] += hit; avail[o.s] += 1; }
+    });
+  });
+  const rate = {};
+  KEYS.forEach(k => rate[k] = score[k] / (avail[k] || 1));
+  return { score, rate };
+}
+
+function matchRole(){
+  const { score, rate } = compute();
+  const ranked = ROLES.map(r=>{
+    const sc = rate[r.p]*2.2 + rate[r.s]*1.35 + rate[r.t]*1;
+    return { r, sc, core: rate[r.p], total: score[r.p]*3 + score[r.s] + score[r.t] };
+  }).sort((a,b)=> b.sc-a.sc || b.core-a.core || b.total-a.total);
+  const traits = KEYS.slice().sort((a,b)=> rate[b]-rate[a]).slice(0,3);
+  return { role: ranked[0].r, traits };
+}
+
+// ===== 答题 =====
+function renderQ(){
+  const q = QUESTIONS[state.idx];
+  $('#qNow').textContent = String(state.idx+1).padStart(2,'0');
+  $('#qNo').textContent = 'Q ' + String(state.idx+1).padStart(2,'0');
+  $('#qText').textContent = q.q;
+  $('#barFill').style.width = Math.max(4, Math.round((state.idx)/QUESTIONS.length*100)) + '%';
+
+  const box = $('#opts');
+  box.innerHTML = '';
+  q.o.forEach((o,oi)=>{
+    const el = document.createElement('div');
+    el.className = 'opt' + (state.answers[state.idx]===oi ? ' done' : '');
+    el.innerHTML = '<span class="key">' + 'ABCD'[oi] + '</span><span>' + o.t + '</span>';
+    bindTap(el, ()=> choose(oi));
+    box.appendChild(el);
+  });
+  $('#backBtn').style.visibility = state.idx===0 ? 'hidden' : 'visible';
+}
+
+function choose(oi){
+  if(state.locked) return;
+  state.answers[state.idx] = oi;
+  $$('#opts .opt').forEach(el => el.classList.remove('done'));
+  const cards = $$('#opts .opt');
+  if(cards[oi]) cards[oi].classList.add('done');
+  state.locked = true;
+
+  setTimeout(()=>{
+    state.locked = false;
+    if(state.idx < QUESTIONS.length-1){
+      state.idx++;
+      renderQ();
+    } else {
+      finish();
+    }
+  }, 480);
+}
+
+// 手机：轻触才选中；滑动（含刚滑完那一下）一律不算
+let lastScrollAt = 0;
+window.addEventListener('scroll', ()=>{ lastScrollAt = Date.now(); }, {passive:true});
+
+function bindTap(el, fn){
+  let sx = 0, sy = 0, moved = false;
+  const reset = (x,y)=>{ sx = x; sy = y; moved = false; };
+  const track = (x,y)=>{ if(Math.abs(x - sx) > 10 || Math.abs(y - sy) > 10) moved = true; };
+  el.addEventListener('pointerdown', e=> reset(e.clientX, e.clientY));
+  el.addEventListener('pointermove', e=> track(e.clientX, e.clientY));
+  el.addEventListener('touchstart', e=>{ const t = e.touches[0]; reset(t.clientX, t.clientY); }, {passive:true});
+  el.addEventListener('touchmove', e=>{ const t = e.touches[0]; track(t.clientX, t.clientY); }, {passive:true});
+  el.addEventListener('pointercancel', ()=>{ moved = true; });
+  el.addEventListener('click', ()=>{
+    if(moved){ moved = false; return; }
+    if(Date.now() - lastScrollAt < 250) return;
+    fn();
+  });
+}
+
+function startQuiz(){
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.locked = false;
+  show('quiz');
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function finish(){
+  $('#computing').classList.add('show');
+  setTimeout(()=>{
+    $('#computing').classList.remove('show');
+    renderResult();
+  }, 900);
+}
+
+// ===== 结果 =====
+let current = null;
+let currentTraits = [];
+
+function renderResult(){
+  const { role, traits } = matchRole();
+  current = role; currentTraits = traits;
+  const accent = PALETTE[ROLES.indexOf(role) % PALETTE.length];
+
+  $('#pEn').textContent = role.en;
+  $('#pCity').textContent = role.n;
+  $('#pRegion').textContent = role.r;
+  $('#pKw').innerHTML = role.kw.map(k=>'<span>'+k+'</span>').join('');
+  $('#pSlogan').textContent = '“' + role.sl + '”';
+  $('#pWhy').textContent = role.w;
+  $('#pHidden').textContent = role.h;
+  $('#pEgg').textContent = '小彩蛋 · ' + role.e;
+  $('#pTraits').textContent = traits.map(k=>DIM_NAMES[k]).join(' / ') + '——这三样，在你身上都挺明显。';
+
+  $('#passport').style.background = 'linear-gradient(150deg,' + accent + ' 0%,' + shade(accent,-24) + ' 100%)';
+  show('result');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function shade(hex, pct){
+  const n = parseInt(hex.slice(1),16);
+  const r = Math.min(255,Math.max(0,(n>>16) + pct));
+  const g = Math.min(255,Math.max(0,((n>>8)&255) + pct));
+  const b = Math.min(255,Math.max(0,(n&255) + pct));
+  return '#' + ((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> t.classList.remove('show'), 1800);
+}
+
+function shareText(){
+  if(!current) return '';
+  return '你在仙侠世界的身份是「' + current.n + '」\n' +
+    current.sl + '\n' +
+    '——' + current.kw.join(' · ') + '\n' +
+    '测一测｜你在仙侠世界是什么身份，你也来试试？';
+}
+
+$('#shareBtn').addEventListener('click', async ()=>{
+  const text = shareText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('分享文案已复制');
+  }catch(err){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('分享文案已复制'); }
+    catch(e){ toast('长按结果页即可复制'); }
+    ta.remove();
+  }
+});
+
+// ===== 结果卡片 =====
+function splitLines(ctx, text, maxW){
+  const out = [];
+  let line = '';
+  for(const ch of text){
+    const test = line + ch;
+    if(ctx.measureText(test).width > maxW && line){ out.push(line); line = ch; }
+    else line = test;
+  }
+  if(line) out.push(line);
+  return out;
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+async function saveCard(){
+  if(!current) return;
+  const c = current;
+  const accent = PALETTE[ROLES.indexOf(c) % PALETTE.length];
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#FAF8F2'); g.addColorStop(1,'#F1EBDD');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = accent; ctx.globalAlpha = .12;
+  ctx.beginPath(); ctx.arc(W*0.86, H*0.06, 300, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.arc(W*0.08, H*0.96, 240, 0, Math.PI*2);
+  ctx.globalAlpha = .1; ctx.fill(); ctx.globalAlpha = 1;
+
+  const serif = '"Noto Serif SC","Songti SC",serif';
+  const sans = '"Noto Sans SC","PingFang SC",sans-serif';
+  const ink = '#2F3B38', ink2 = '#5B6864', ink3 = '#8B948F';
+
+  ctx.fillStyle = ink3; ctx.font = '300 22px ' + sans;
+  ctx.textAlign = 'left'; ctx.fillText('XIANXIA SOUL TEST', 88, 96);
+  ctx.textAlign = 'right'; ctx.fillText('你在仙侠世界是什么身份', W-88, 96);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = ink2; ctx.font = '300 24px ' + sans;
+  ctx.fillText(c.en + '  ·  ' + c.r, 88, 150);
+
+  ctx.fillStyle = ink; ctx.font = '700 96px ' + serif;
+  ctx.fillText(c.n, 86, 268);
+
+  // slogan 白卡（高度随文字行数）
+  ctx.font = '600 40px ' + serif;
+  const sl = splitLines(ctx, '“' + c.sl + '”', W-266);
+  const boxY = 318, boxH = 62 + (sl.length-1)*54 + 46;
+  ctx.fillStyle = 'rgba(255,255,255,.7)';
+  roundRect(ctx, 88, boxY, W-176, boxH, 22); ctx.fill();
+  ctx.fillStyle = accent; ctx.fillRect(88, boxY, 6, boxH);
+  ctx.fillStyle = ink;
+  sl.forEach((ln,i)=> ctx.fillText(ln, 126, boxY + 62 + i*54));
+
+  let y = boxY + boxH + 70;
+
+  // 为什么是你
+  ctx.fillStyle = ink3; ctx.font = '300 22px ' + sans;
+  ctx.fillText('为什么是你', 88, y);
+  y += 50;
+  ctx.fillStyle = ink2; ctx.font = '300 30px ' + sans;
+  const wl = splitLines(ctx, c.w, W-176).slice(0,3);
+  wl.forEach((ln,i)=> ctx.fillText(ln, 88, y + i*46));
+  y += wl.length*46 + 46;
+
+  // 分隔线
+  ctx.strokeStyle = '#E0D6C4'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(88, y); ctx.lineTo(W-88, y); ctx.stroke();
+  y += 50;
+
+  // 隐藏特质
+  ctx.fillStyle = ink3; ctx.font = '300 22px ' + sans;
+  ctx.fillText('你的隐藏特质', 88, y);
+  y += 50;
+  ctx.fillStyle = ink2; ctx.font = '300 30px ' + sans;
+  const hl = splitLines(ctx, c.h, W-176).slice(0,2);
+  hl.forEach((ln,i)=> ctx.fillText(ln, 88, y + i*46));
+  y += hl.length*46 + 40;
+
+  // 小彩蛋
+  ctx.font = '300 26px ' + sans;
+  const el = splitLines(ctx, '小彩蛋 · ' + c.e, W-232).slice(0,3);
+  const eggH = 40 + el.length*40 + 26;
+  ctx.fillStyle = accent; ctx.globalAlpha = .12;
+  roundRect(ctx, 88, y, W-176, eggH, 18); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#6B6355';
+  el.forEach((ln,i)=> ctx.fillText(ln, 114, y + 40 + 32 + i*40));
+  y += eggH + 80;
+
+  // 三种气质
+  ctx.fillStyle = ink3; ctx.font = '300 22px ' + sans;
+  ctx.fillText('你的三种气质', 88, y);
+  ctx.fillStyle = ink; ctx.font = '600 34px ' + serif;
+  ctx.fillText(currentTraits.map(k=>DIM_NAMES[k]).join('  ·  '), 88, y + 52);
+
+  ctx.fillStyle = ink3; ctx.font = '300 24px ' + sans;
+  ctx.fillText('测一测｜你在仙侠世界是什么身份', 88, H-96);
+  ctx.textAlign = 'right'; ctx.fillText(c.kw.join(' · '), W-88, H-96);
+  ctx.textAlign = 'left';
+
+  cv.toBlob(blob=>{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '仙侠身份-' + c.n + '.png';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+    toast('结果卡片已保存');
+  }, 'image/png');
+}
+
+$('#startBtn').addEventListener('click', startQuiz);
+$('#backBtn').addEventListener('click', ()=>{ if(state.idx>0){ state.idx--; renderQ(); } });
+$('#retryBtn').addEventListener('click', startQuiz);
+$('#saveBtn').addEventListener('click', saveCard);
+</script>
+</body>
+</html>
